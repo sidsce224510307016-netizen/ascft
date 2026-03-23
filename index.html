@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashford Capital: Live Market Mentorship & Training</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <style>
+        /* =============================================
+           CSS VARIABLES
+        ============================================= */
+        :root {
+            --color-dark-bg: #0e111a;
+            --color-secondary-bg: #1a1e26;
+            --color-primary-text: #ffffff;
+            --color-blue-accent: #0099ff;
+            --color-blue-hover: #007acc;
+            --color-text-light: rgba(255, 255, 255, 0.7);
+            --color-card-bg: #151820;
+            --color-green-growth: #00ff88;
+            --font-main: 'Montserrat', sans-serif;
+            --font-secondary: 'Inter', sans-serif;
+        }
+
+        /* =============================================
+           RESET & BASE
+        ============================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Lenis smooth scroll setup */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+        body {
+            background-color: var(--color-dark-bg);
+            color: var(--color-primary-text);
+            font-family: var(--font-secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: var(--color-primary-text); }
+        h1, h2, h3 { font-family: var(--font-main); font-weight: 700; }
+
+        /* Inner centering wrapper used INSIDE <section> tags */
+        .inner-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Section spacing — outer <section> only handles bg + padding */
+        .section     { padding: 100px 0; }
+        .section-alt { padding: 100px 0; background-color: var(--color-secondary-bg); }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .tag {
+            color: var(--color-blue-accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .highlight-blue { color: var(--color-blue-accent); }
+
+        /* =============================================
+           NEW LANDING HERO SECTION
+        ============================================= */
+        .landing-hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .landing-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://static.vecteezy.com/system/resources/previews/035/782/714/non_2x/financial-technology-concept-fintech-foreign-exchange-vector.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        .landing-hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(14, 17, 26, 0.6);
+            z-index: 2;
+        }
+
+        .landing-hero-title {
+            position: relative;
+            z-index: 3;
+            font-size: 6rem;
+            font-weight: 900;
+            font-family: var(--font-main);
+            color: var(--color-primary-text);
+            text-align: center;
+            letter-spacing: 8px;
+            text-shadow: 0 4px 20px rgba(0, 153, 255, 0.5);
+        }
+
+        /* =============================================
+           HAMBURGER MENU
+        ============================================= */
+        .hamburger-container {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            z-index: 9999;
+        }
+
+        .hamburger {
+            width: 40px;
+            height: 30px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-blue-accent);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .hamburger-line:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--color-secondary-bg);
+            z-index: 9998;
+            transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            padding: 80px 30px 30px;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mobile-menu nav a {
+            color: var(--color-primary-text);
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu nav a:hover {
+            color: var(--color-blue-accent);
+            padding-left: 10px;
+        }
+
+        /* =============================================
+           BUTTONS
+        ============================================= */
+        .btn-primary, .btn-secondary, .join-button, .newsletter-form button {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            font-family: var(--font-secondary);
+        }
+        .btn-primary, .join-button, .newsletter-form button {
+            background-color: var(--color-blue-accent);
+            color: var(--color-dark-bg);
+        }
+        .btn-primary:hover, .join-button:hover, .newsletter-form button:hover {
+            background-color: var(--color-blue-hover);
+            color: var(--color-primary-text);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,153,255,0.8);
+        }
+        .btn-secondary {
+            background-color: var(--color-secondary-bg);
+            color: var(--color-primary-text);
+            border: 1px solid var(--color-text-light);
+        }
+        .btn-secondary:hover {
+            background-color: var(--color-dark-bg);
+            border-color: var(--color-blue-accent);
+            color: var(--color-blue-accent);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.1);
+        }
+
+        /* =============================================
+           NAVBAR
+        ============================================= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--color-dark-bg);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .logo-image {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .logo-text {
+            font-family: var(--font-main);
+            font-weight: 700;
+            color: var(--color-primary-text);
+            transition: color 0.3s;
+        }
+        .logo:hover .logo-image {
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(0,153,255,0.6);
+        }
+        .logo:hover .logo-text { color: var(--color-blue-accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--color-blue-accent); }
+
+        /* =============================================
+           HERO SECTION (ORIGINAL)
+        ============================================= */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 50%, #1a1e26 0%, var(--color-dark-bg) 100%);
+        }
+
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 98px, rgba(255,255,255,0.025) 98px, rgba(255,255,255,0.025) 100px),
+                repeating-linear-gradient(90deg, transparent, transparent 98px, rgba(255,255,255,0.025) 98px, rgba(255,255,255,0.025) 100px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,153,255,0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 5%;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--color-blue-accent);
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            opacity: 0;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.15;
+            font-family: var(--font-main);
+            font-weight: 900;
+        }
+
+        .hero-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--color-text-light);
+            margin-bottom: 35px;
+            line-height: 1.7;
+            opacity: 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+        }
+
+        .stats-bar {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            z-index: 3;
+            flex-wrap: wrap;
+            padding: 0 5%;
+        }
+
+        .stat {
+            text-align: center;
+            opacity: 0;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-blue-accent);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* =============================================
+           MARQUEE STRIP
+        ============================================= */
+        #marquee-strip {
+            background: linear-gradient(90deg, var(--color-blue-accent) 0%, #007acc 100%);
+            padding: 0.8rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+            opacity: 0;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-content span {
+            display: inline-block;
+            padding: 0 2rem;
+            color: var(--color-dark-bg);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* =============================================
+           SCROLLYTELLING (PINNED JOURNEY)
+        ============================================= */
+        #scrolly-pin { height: 400vh; position: relative; }
+
+        #scrolly-sticky {
+            position: relative;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0e111a 0%, #1a1e26 100%);
+            background-size: 200% 200%;
+            background-position: 0% 0%;
+        }
+
+        .scrolly-scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .scrolly-scene .eyebrow {
+            font-size: 0.8rem;
+            color: var(--color-blue-accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .scrolly-scene h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .scrolly-scene p {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        #scrolly-dots {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .scrolly-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        .scrolly-dot.active {
+            background: var(--color-blue-accent);
+            transform: scale(1.4);
+        }
+
+        /* =============================================
+           ABOUT SECTION
+        ============================================= */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text {}
+
+        #video-container {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        #video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .exec-card {
+            margin-top: 30px;
+            padding: 1.5rem;
+            background: var(--color-card-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--color-blue-accent);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .exec-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .exec-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .exec-info p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--color-blue-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--color-dark-bg);
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .feature-text p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        /* =============================================
+           ADVANTAGE SECTION
+        ============================================= */
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .adv-card {
+            background: var(--color-card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--color-blue-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .adv-card:hover::before { transform: scaleX(1); }
+
+        .adv-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(0,153,255,0.2);
+        }
+
+        .adv-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .adv-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .adv-card p {
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* =============================================
+           SERVICES SECTION
+        ============================================= */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--color-card-bg) 0%, var(--color-secondary-bg) 100%);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(0,153,255,0.3);
+            border-color: var(--color-blue-accent);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--color-text-light);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        /* =============================================
+           TESTIMONIALS
+        ============================================= */
+        #testimonial-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-secondary-bg);
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--color-blue-accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--color-primary-text);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .client-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-blue-accent);
+        }
+
+        .client-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+
+        .client-details p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* =============================================
+           FAQ SECTION
+        ============================================= */
+        #faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--color-card-bg);
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+            font-weight: 600;
+        }
+
+        .faq-question:hover {
+            background: var(--color-secondary-bg);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: var(--color-blue-accent);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.5rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* =============================================
+           CTA SECTION
+        ============================================= */
+        #cta-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--color-blue-accent) 0%, #007acc 100%);
+            color: var(--color-dark-bg);
+        }
+
+        #cta-section h2 {
+            color: var(--color-dark-bg);
+            font-size: 3rem;
+        }
+
+        #cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(14, 17, 26, 0.85);
+        }
+
+        #cta-btn {
+            background-color: var(--color-dark-bg);
+            color: var(--color-blue-accent);
+            border: 2px solid var(--color-dark-bg);
+        }
+
+        #cta-btn:hover {
+            background-color: transparent;
+            color: var(--color-dark-bg);
+            border-color: var(--color-dark-bg);
+        }
+
+        .newsletter-section {
+            margin-top: 50px;
+        }
+
+        .newsletter-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--color-dark-bg);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid rgba(14, 17, 26, 0.2);
+            border-radius: 5px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.95);
+            color: var(--color-dark-bg);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--color-dark-bg);
+        }
+
+        .newsletter-form button {
+            background-color: var(--color-dark-bg);
+            color: var(--color-blue-accent);
+            border: none;
+        }
+
+        .newsletter-form button:hover {
+            background-color: rgba(14, 17, 26, 0.85);
+        }
+
+        /* =============================================
+           FOOTER
+        ============================================= */
+        footer {
+            background-color: var(--color-secondary-bg);
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--color-text-light);
+            margin-bottom: 10px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-blue-accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--color-dark-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--color-blue-accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* =============================================
+           RESPONSIVE
+        ============================================= */
+        @media (max-width: 1024px) {
+            .landing-hero-title { font-size: 4rem; }
+            .hero-title { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            .about-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .landing-hero-title { 
+                font-size: 2.5rem; 
+                letter-spacing: 4px;
+            }
+            .hero-title { font-size: 2.2rem; }
+            .hero-actions { flex-direction: column; }
+            .stats-bar { flex-direction: column; gap: 2rem; }
+            .scrolly-scene h2 { font-size: 2rem; }
+            .services-grid, .adv-grid { grid-template-columns: 1fr; }
+            .newsletter-form { flex-direction: column; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Hamburger Menu -->
+    <div class="hamburger-container">
+        <button class="hamburger" id="hamburgerBtn">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#advantage-section">Advantage</a>
+            <a href="#services">Services</a>
+            <a href="#testimonials-section">Testimonials</a>
+            <a href="#faq-section">FAQ</a>
+            <a href="#cta-section">Contact</a>
+        </nav>
+    </div>
+
+    <!-- NEW LANDING HERO SECTION -->
+    <section class="landing-hero">
+        <div class="landing-hero-bg"></div>
+        <h1 class="landing-hero-title" id="ashfordTitle">ASHFORD CAPITAL</h1>
+    </section>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://via.placeholder.com/40" alt="Logo" class="logo-image">
+            <span class="logo-text">ASHFORD CAPITAL</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#advantage-section">Advantage</a>
+            <a href="#services">Services</a>
+            <a href="#testimonials-section">Testimonials</a>
+            <a href="#faq-section">FAQ</a>
+            <a href="#cta-section">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (ORIGINAL) -->
+    <section class="hero-section" id="hero">
+        <div class="grid-lines"></div>
+        <div id="hero-glow"></div>
+
+        <div class="hero-content">
+            <p class="hero-tagline" id="hero-tagline">Transform Your Trading Journey</p>
+            <h1 class="hero-title">
+                <span class="hero-line">Master the Markets with</span>
+                <span class="hero-line"><span class="highlight-blue">Live Guidance</span> & Community</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+                Join elite traders in real-time market sessions. Learn, execute, and grow with expert mentorship and a supportive community dedicated to your success.
+            </p>
+            <div class="hero-actions" id="hero-actions">
+                <button class="btn-primary">Start Your Journey</button>
+                <button class="btn-secondary">Watch Demo</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat" id="stat-1">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Active Members</div>
+            </div>
+            <div class="stat" id="stat-2">
+                <div class="stat-number">92%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div id="marquee-strip">
+        <div class="marquee-content">
+            <span>LIVE TRADING SESSIONS</span>
+            <span>•</span>
+            <span>EXPERT ANALYSIS</span>
+            <span>•</span>
+            <span>COMMUNITY SUPPORT</span>
+            <span>•</span>
+            <span>REAL-TIME INSIGHTS</span>
+            <span>•</span>
+            <span>LIVE TRADING SESSIONS</span>
+            <span>•</span>
+            <span>EXPERT ANALYSIS</span>
+            <span>•</span>
+            <span>COMMUNITY SUPPORT</span>
+            <span>•</span>
+            <span>REAL-TIME INSIGHTS</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <!-- SCROLLYTELLING SECTION -->
+    <div id="scrolly-pin">
+        <div id="scrolly-sticky">
+            <div class="scrolly-scene" id="scene-1">
+                <div>
+                    <span class="eyebrow">THE ASHFORD METHOD</span>
+                    <h2>A Proven Path to Trading Success</h2>
+                    <p>
+                        We've refined a systematic approach that transforms beginners into confident traders. Our methodology combines technical mastery, risk management, and psychological resilience.
+                    </p>
+                </div>
+            </div>
+            <div class="scrolly-scene" id="scene-2">
+                <div>
+                    <span class="eyebrow">LEARN IN REAL-TIME</span>
+                    <h2>Live Market Sessions Daily</h2>
+                    <p>
+                        Watch professional traders analyze charts, execute trades, and explain their decision-making process—all in real-time. Ask questions, share ideas, and learn by doing.
+                    </p>
+                </div>
+            </div>
+            <div class="scrolly-scene" id="scene-3">
+                <div>
+                    <span class="eyebrow">COMMUNITY DRIVEN</span>
+                    <h2>Never Trade Alone Again</h2>
+                    <p>
+                        Join a network of like-minded traders who share insights, celebrate wins, and support each other through challenges. Trading is hard—doing it together makes all the difference.
+                    </p>
+                </div>
+            </div>
+            <div class="scrolly-scene" id="scene-4">
+                <div>
+                    <span class="eyebrow">RESULTS SPEAK</span>
+                    <h2>Consistency Over Hype</h2>
+                    <p>
+                        Our members report steady progress, improved discipline, and growing confidence. We focus on sustainable growth, not quick wins. Real results take time—and we're here for the long haul.
+                    </p>
+                </div>
+            </div>
+            <div id="scrolly-dots">
+                <div class="scrolly-dot"></div>
+                <div class="scrolly-dot"></div>
+                <div class="scrolly-dot"></div>
+                <div class="scrolly-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+        <div class="inner-wrap">
+            <div class="section-header">
+                <span class="tag" id="about-tag">Who We Are</span>
+                <h2 id="about-h2">Built by Traders, for Traders</h2>
+            </div>
+
+            <div class="about-wrapper">
+                <div class="about-text">
+                    <div class="exec-card" id="exec-card">
+                        <img src="https://via.placeholder.com/80" alt="CEO" class="exec-image">
+                        <div class="exec-info">
+                            <h3>John Ashford</h3>
+                            <p>Founder & Lead Mentor</p>
+                        </div>
+                    </div>
+                    <p id="about-p1">
+                        Ashford Capital was founded with a simple mission: create a trading education platform that actually works. No fluff, no empty promises—just proven strategies, live mentorship, and a community that genuinely cares about your growth.
+                    </p>
+                    <p id="about-p2">
+                        With over 15 years of trading experience, our team has navigated bull and bear markets, evolved through countless strategies, and learned what truly separates successful traders from the rest. Now, we're sharing that knowledge with you.
+                    </p>
+
+                    <div class="feature-item" id="fi-1">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-text">
+                            <h4>Live Market Analysis</h4>
+                            <p>Daily sessions covering key setups and market movements.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" id="fi-2">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">
+                            <h4>Personalized Feedback</h4>
+                            <p>Submit your trades for expert review and actionable insights.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" id="fi-3">
+                        <div class="feature-icon">💬</div>
+                        <div class="feature-text">
+                            <h4>Active Community</h4>
+                            <p>Connect with traders worldwide in our private Discord server.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="video-container">
+                    <video controls>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANTAGE SECTION -->
+    <section class="section-alt" id="advantage-section">
+        <div class="inner-wrap">
+            <div class="section-header">
+                <span class="tag" id="adv-tag">Why Choose Us</span>
+                <h2 id="adv-h2">The <span class="highlight-blue">Ashford Advantage</span></h2>
+                <p id="adv-sub">What sets us apart from the rest</p>
+            </div>
+
+            <div class="adv-grid">
+                <div class="adv-card" id="adv-1">
+                    <div class="adv-icon">🚀</div>
+                    <h3>Live Trading Rooms</h3>
+                    <p>Watch experienced traders in action. Learn how they spot opportunities, manage risk, and execute with confidence in real-time market conditions.</p>
+                </div>
+                <div class="adv-card" id="adv-2">
+                    <div class="adv-icon">📈</div>
+                    <h3>Proven Strategies</h3>
+                    <p>No guesswork. We teach time-tested methods that work across different market conditions. Every strategy is backed by data and real results.</p>
+                </div>
+                <div class="adv-card" id="adv-3">
+                    <div class="adv-icon">🤝</div>
+                    <h3>Community & Accountability</h3>
+                    <p>Join a tight-knit group of traders who push each other to improve. Share wins, learn from losses, and grow together in a supportive environment.</p>
+                </div>
+                <div class="adv-card" id="adv-4">
+                    <div class="adv-icon">🎓</div>
+                    <h3>Ongoing Education</h3>
+                    <p>Markets evolve—so should you. Access our library of courses, webinars, and resources designed to keep your skills sharp and your edge intact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section" id="services">
+        <div class="inner-wrap">
+            <div class="section-header">
+                <h2 id="svc-h2">Our <span class="highlight-blue">Services</span></h2>
+                <p id="svc-sub">Everything you need to succeed in the markets</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" id="svc-1">
+                    <span class="service-icon">💼</span>
+                    <h3>Elite Membership</h3>
+                    <p>Get full access to live trading sessions, educational content, community chat, and personalized trade reviews.</p>
+                    <button class="btn-primary">Learn More</button>
+                </div>
+                <div class="service-card" id="svc-2">
+                    <span class="service-icon">🎯</span>
+                    <h3>1-on-1 Mentorship</h3>
+                    <p>Work directly with our lead traders. Custom-tailored guidance to accelerate your learning curve and refine your edge.</p>
+                    <button class="btn-primary">Book a Session</button>
+                </div>
+                <div class="service-card" id="svc-3">
+                    <span class="service-icon">📚</span>
+                    <h3>Course Library</h3>
+                    <p>From beginner fundamentals to advanced strategies, our courses cover every aspect of successful trading.</p>
+                    <button class="btn-primary">Explore Courses</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section-alt" id="testimonials-section">
+        <div class="inner-wrap">
+            <div class="section-header">
+                <span class="tag" id="test-tag">Success Stories</span>
+                <h2 id="test-h2">What Our Members Say</h2>
+            </div>
+
+            <div id="testimonial-card">
+                <div class="quote-icon">"</div>
+                <p class="testimonial-text">
+                    "Joining Ashford Capital was a game-changer for me. The live sessions taught me more in three months than I learned in years of trading alone. The community is incredibly supportive, and the mentors genuinely care about your progress. Highly recommend!"
+                </p>
+                <div class="client-info">
+                    <img src="https://via.placeholder.com/60" alt="Client" class="client-avatar">
+                    <div class="client-details">
+                        <h4>Sarah Mitchell</h4>
+                        <p>Full-Time Trader</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section" id="faq-section">
+        <div class="inner-wrap">
+            <div class="section-header">
+                <h2 id="faq-h2">Frequently Asked <span class="highlight-blue">Questions</span></h2>
+                <p id="faq-sub">Got questions? We've got answers.</p>
+            </div>
+
+            <div id="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is Ashford Capital?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Ashford Capital is a live trading mentorship platform where you learn from professional traders in real-time. We provide daily market sessions, educational resources, and a supportive community.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do I need prior trading experience?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Not at all! We welcome traders of all levels. Our content is structured to help beginners build a solid foundation while also offering advanced strategies for experienced traders.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do the live sessions work?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We host daily live sessions where our traders share their analysis, execute trades, and answer questions from the community. Sessions are recorded so you can watch them anytime.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What markets do you focus on?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We primarily focus on stocks, forex, and crypto markets. Our strategies are designed to work across different asset classes.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I get a refund if I'm not satisfied?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We offer a 30-day money-back guarantee. If you're not happy with your membership, simply let us know and we'll process a full refund.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section" id="cta-section">
+        <div class="inner-wrap">
+            <h2 id="cta-h2">Ready to Transform Your Trading?</h2>
+            <p id="cta-sub">Join thousands of traders who are leveling up with Ashford Capital.</p>
+            <button class="btn-primary" id="cta-btn">Get Started Today</button>
+
+            <div class="newsletter-section">
+                <h3 id="cta-newsletter-h">Stay Updated</h3>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section" id="footer-logo">
+                <h3>ASHFORD CAPITAL</h3>
+                <p>Empowering traders worldwide with live mentorship and proven strategies.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+
+            <div class="footer-section" id="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#testimonials-section">Testimonials</a>
+                <a href="#faq-section">FAQ</a>
+            </div>
+
+            <div class="footer-section" id="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: support@ashfordcapital.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Address: 123 Wall Street, New York, NY</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ashford Capital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // LENIS SMOOTH SCROLL SETUP
+        // ============================================================
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+
+        // ============================================================
+        // HAMBURGER MENU TOGGLE
+        // ============================================================
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // ============================================================
+        // ASHFORD CAPITAL TITLE SCROLL ANIMATION
+        // ============================================================
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ashfordTitle = document.getElementById('ashfordTitle');
+        
+        ScrollTrigger.create({
+            trigger: '.landing-hero',
+            start: 'top top',
+            end: 'bottom top',
+            onUpdate: (self) => {
+                const progress = self.progress;
+                
+                // Calculate position
+                const startX = 0;
+                const startY = 0;
+                const endX = -45; // Move to left (percentage of viewport)
+                const endY = -45; // Move to top (percentage of viewport)
+                
+                const currentX = startX + (endX - startX) * progress;
+                const currentY = startY + (endY - startY) * progress;
+                
+                // Calculate scale
+                const startScale = 1;
+                const endScale = 0.3; // Smaller size at top
+                const currentScale = startScale + (endScale - startScale) * progress;
+                
+                // Apply transform
+                ashfordTitle.style.transform = `translate(${currentX}vw, ${currentY}vh) scale(${currentScale})`;
+                ashfordTitle.style.transformOrigin = 'center center';
+            }
+        });
+
+        // ============================================================
+        // FAQ ACCORDION
+        // ============================================================
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // ============================================================
+        // GSAP ANIMATIONS
+        // ============================================================
+
+        // ============================================================
+        // 1. HERO FADE-IN — sequential reveal of hero elements
+        // ============================================================
+        gsap.timeline()
+            .to('#hero-tagline',         { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' })
+            .to('.hero-line',            { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', stagger: 0.14 }, '-=0.3')
+            .to('#hero-subtitle',        { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, '-=0.3')
+            .to('#hero-actions',         { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, '-=0.25')
+            .to(['#stat-1', '#stat-2'],  { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out', stagger: 0.1 }, '-=0.2');
+
+        // ============================================================
+        // 2. HERO PARALLAX — bg layers drift at different speeds
+        // ============================================================
+        gsap.to('.grid-lines',   { y: -160, ease: 'none', scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 1.5 } });
+        gsap.to('#hero-glow',    { y: -220, scale: 1.4, ease: 'none', scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 2 } });
+        gsap.to('.hero-content', { y: -80,  ease: 'none', scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: true } });
+        gsap.to('.stats-bar',    { y: -30,  ease: 'none', scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 1 } });
+
+        // ============================================================
+        // 3. MARQUEE — fade in on scroll
+        // ============================================================
+        gsap.from('#marquee-strip', { opacity: 0, duration: 0.7, ease: 'power2.out',
+            scrollTrigger: { trigger: '#marquee-strip', start: 'top 98%', toggleActions: 'play none none none' } });
+
+        // ============================================================
+        // 4. SCROLLYTELLING — PINNED SCENES
+        // ============================================================
+        const sceneIds    = ['#scene-1', '#scene-2', '#scene-3', '#scene-4'];
+        const totalScenes = sceneIds.length;
+        const sdots       = document.querySelectorAll('.scrolly-dot');
+
+        gsap.set(sceneIds, { opacity: 0 });
+
+        const scrollyTl = gsap.timeline({
+            scrollTrigger: {
+                trigger:       '#scrolly-pin',
+                start:         'top top',
+                end:           'bottom bottom',
+                scrub:         0.8,
+                pin:           '#scrolly-sticky',
+                pinSpacing:    false,
+                anticipatePin: 1,
+                onUpdate: (self) => {
+                    const idx = Math.min(totalScenes - 1, Math.floor(self.progress * totalScenes));
+                    sdots.forEach((d, i) => d.classList.toggle('active', i === idx));
+                }
+            }
+        });
+
+        const step = 1 / totalScenes;
+        sceneIds.forEach((sel, i) => {
+            const el = document.querySelector(sel);
+            if (!el) return;
+            const eyebrow = el.querySelector('.eyebrow');
+            const heading = el.querySelector('h2');
+            const para    = el.querySelector('p');
+            const inStart = i * step;
+            const childIn = inStart + step * 0.18;
+            const fadeOut = inStart + step * 0.72;
+
+            scrollyTl.to(el, { opacity: 1, duration: step * 0.18, ease: 'power2.out' }, inStart);
+            if (eyebrow) scrollyTl.fromTo(eyebrow, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: step * 0.16, ease: 'power2.out' }, childIn);
+            if (heading)  scrollyTl.fromTo(heading,  { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: step * 0.18, ease: 'power2.out' }, childIn + step * 0.04);
+            if (para)     scrollyTl.fromTo(para,     { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: step * 0.14, ease: 'power2.out' }, childIn + step * 0.10);
+            if (i < totalScenes - 1) scrollyTl.to(el, { opacity: 0, y: -28, duration: step * 0.18, ease: 'power2.in' }, fadeOut);
+        });
+
+        gsap.to('#scrolly-sticky', { backgroundPositionY: '30%', ease: 'none', scrollTrigger: { trigger: '#scrolly-pin', start: 'top top', end: 'bottom bottom', scrub: 1 } });
+
+        // ============================================================
+        // 5. ABOUT — left side & right side fly in, features stagger up
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top 78%', toggleActions: 'play none none none' } })
+            .from('#about-tag', { y: 16,  opacity: 0, duration: 0.45, ease: 'power2.out' })
+            .from('#about-h2',  { y: 28,  opacity: 0, duration: 0.6,  ease: 'power3.out' }, '-=0.2')
+            .from('#about-text',      { x: -70, opacity: 0, duration: 0.85, ease: 'power3.out' }, '-=0.3')
+            .from('#video-container', { x:  70, opacity: 0, duration: 0.85, ease: 'power3.out' }, '<')
+            .from('#exec-card',       { y: 22,  opacity: 0, duration: 0.55, ease: 'power2.out' }, '-=0.5')
+            .from('#about-p1',        { y: 18,  opacity: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3')
+            .from('#about-p2',        { y: 18,  opacity: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.3')
+            .from(['#fi-1', '#fi-2', '#fi-3'], { x: -30, opacity: 0, stagger: 0.14, duration: 0.5, ease: 'power2.out' }, '-=0.25');
+
+        // ============================================================
+        // 6. ADVANTAGE — header drops, cards assemble from below with bounce
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: '#advantage-section', start: 'top 78%', toggleActions: 'play none none none' } })
+            .from('#adv-tag', { y: 16, opacity: 0, duration: 0.4,  ease: 'power2.out' })
+            .from('#adv-h2',  { y: 28, opacity: 0, duration: 0.55, ease: 'power3.out' }, '-=0.2')
+            .from('#adv-sub', { y: 16, opacity: 0, duration: 0.4,  ease: 'power2.out' }, '-=0.2')
+            .from(['#adv-1', '#adv-2', '#adv-3', '#adv-4'], {
+                y: 70, opacity: 0, scale: 0.88,
+                stagger: { each: 0.12, from: 'start' },
+                duration: 0.75, ease: 'back.out(1.5)'
+            }, '-=0.1');
+
+        // ============================================================
+        // 7. SERVICES — header, then cards fly from alternating sides
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: '#services', start: 'top 78%', toggleActions: 'play none none none' } })
+            .from('#svc-h2',  { y: 30, opacity: 0, duration: 0.6,  ease: 'power3.out' })
+            .from('#svc-sub', { y: 18, opacity: 0, duration: 0.45 }, '-=0.25')
+            .from('#svc-1',   { x: -80, opacity: 0, duration: 0.75, ease: 'power3.out' }, '-=0.1')
+            .from('#svc-2',   { y:  80, opacity: 0, scale: 0.9, duration: 0.75, ease: 'back.out(1.4)' }, '-=0.55')
+            .from('#svc-3',   { x:  80, opacity: 0, duration: 0.75, ease: 'power3.out' }, '-=0.55');
+
+        // ============================================================
+        // 8. TESTIMONIALS — tag + heading drop, card scales up
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: '#testimonials-section', start: 'top 78%', toggleActions: 'play none none none' } })
+            .from('#test-tag',         { y: 16, opacity: 0, duration: 0.4,  ease: 'power2.out' })
+            .from('#test-h2',          { y: 28, opacity: 0, duration: 0.55, ease: 'power3.out' }, '-=0.2')
+            .from('#testimonial-card', { y: 50, opacity: 0, scale: 0.92, duration: 0.85, ease: 'back.out(1.4)' }, '-=0.2');
+
+        // ============================================================
+        // 9. FAQ — heading, then items slide in from the left
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: '#faq-section', start: 'top 78%', toggleActions: 'play none none none' } })
+            .from('#faq-h2',  { y: 28, opacity: 0, duration: 0.6,  ease: 'power3.out' })
+            .from('#faq-sub', { y: 16, opacity: 0, duration: 0.4 }, '-=0.25')
+            .from('#faq-list .faq-item', {
+                x: -50, opacity: 0,
+                stagger: { each: 0.1, from: 'start' },
+                duration: 0.55, ease: 'power2.out'
+            }, '-=0.1');
+
+        // ============================================================
+        // 10. CTA — punchy sequential pop
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: '#cta-section', start: 'top 78%', toggleActions: 'play none none none' } })
+            .from('#cta-h2',           { y: 50, opacity: 0, duration: 0.7,  ease: 'power3.out' })
+            .from('#cta-sub',          { y: 30, opacity: 0, duration: 0.55 }, '-=0.35')
+            .from('#cta-btn',          { scale: 0.85, opacity: 0, duration: 0.55, ease: 'back.out(2)' }, '-=0.25')
+            .from('#cta-newsletter-h', { y: 22, opacity: 0, duration: 0.45 }, '-=0.1')
+            .from('#newsletter-form',  { y: 18, opacity: 0, duration: 0.45 }, '-=0.25');
+
+        // ============================================================
+        // 11. FOOTER — slides in left/center/right
+        // ============================================================
+        gsap.timeline({ scrollTrigger: { trigger: 'footer', start: 'top 92%', toggleActions: 'play none none none' } })
+            .from('#footer-logo',    { x: -40, opacity: 0, duration: 0.65, ease: 'power2.out' })
+            .from('#footer-links',   { y:  30, opacity: 0, duration: 0.55, ease: 'power2.out' }, '-=0.4')
+            .from('#footer-contact', { x:  40, opacity: 0, duration: 0.65, ease: 'power2.out' }, '-=0.5');
+
+    </script>
+</body>
+</html>
