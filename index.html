@@ -76,7 +76,7 @@
         .highlight-blue { color: var(--color-blue-accent); }
 
         /* =============================================
-           NEW LANDING HERO SECTION
+           NEW LANDING HERO SECTION WITH UPLOADED IMAGE
         ============================================= */
         .landing-hero {
             position: relative;
@@ -94,27 +94,19 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('https://static.vecteezy.com/system/resources/previews/035/782/714/non_2x/financial-technology-concept-fintech-foreign-exchange-vector.jpg');
+            background-image: url('hero-background.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             z-index: 1;
         }
 
-        .landing-hero-bg::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(14, 17, 26, 0.6);
-            z-index: 2;
-        }
-
         .landing-hero-title {
-            position: relative;
-            z-index: 3;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9997;
             font-size: 6rem;
             font-weight: 900;
             font-family: var(--font-main);
@@ -122,6 +114,8 @@
             text-align: center;
             letter-spacing: 8px;
             text-shadow: 0 4px 20px rgba(0, 153, 255, 0.5);
+            white-space: nowrap;
+            pointer-events: none;
         }
 
         /* =============================================
@@ -993,11 +987,13 @@
         </nav>
     </div>
 
-    <!-- NEW LANDING HERO SECTION -->
+    <!-- NEW LANDING HERO SECTION WITH YOUR IMAGE -->
     <section class="landing-hero">
         <div class="landing-hero-bg"></div>
-        <h1 class="landing-hero-title" id="ashfordTitle">ASHFORD CAPITAL</h1>
     </section>
+
+    <!-- FIXED ASHFORD CAPITAL TITLE -->
+    <h1 class="landing-hero-title" id="ashfordTitle">ASHFORD CAPITAL</h1>
 
     <!-- NAVBAR -->
     <nav class="navbar">
@@ -1412,8 +1408,7 @@
             mobileMenu.classList.toggle('active');
         });
 
-        // Close menu when clicking a link
-        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks = mobileMenu.querySelectorAll('a');
         mobileMenuLinks.forEach(link => {
             link.addEventListener('click', () => {
                 hamburgerBtn.classList.remove('active');
@@ -1422,7 +1417,7 @@
         });
 
         // ============================================================
-        // ASHFORD CAPITAL TITLE SCROLL ANIMATION
+        // ASHFORD CAPITAL TITLE ZOOM OUT & STICK ANIMATION
         // ============================================================
         gsap.registerPlugin(ScrollTrigger);
 
@@ -1432,26 +1427,34 @@
             trigger: '.landing-hero',
             start: 'top top',
             end: 'bottom top',
+            scrub: 1,
             onUpdate: (self) => {
                 const progress = self.progress;
                 
-                // Calculate position
-                const startX = 0;
-                const startY = 0;
-                const endX = -45; // Move to left (percentage of viewport)
-                const endY = -45; // Move to top (percentage of viewport)
-                
-                const currentX = startX + (endX - startX) * progress;
-                const currentY = startY + (endY - startY) * progress;
-                
-                // Calculate scale
+                // Slowly zoom out and move to upper left
                 const startScale = 1;
-                const endScale = 0.3; // Smaller size at top
-                const currentScale = startScale + (endScale - startScale) * progress;
+                const endScale = 0.25;
+                const currentScale = startScale - (progress * (startScale - endScale));
                 
-                // Apply transform
-                ashfordTitle.style.transform = `translate(${currentX}vw, ${currentY}vh) scale(${currentScale})`;
-                ashfordTitle.style.transformOrigin = 'center center';
+                // Move from center to upper-left
+                const startX = -50;
+                const startY = -50;
+                const endX = -48;
+                const endY = -48;
+                
+                const currentX = startX + (progress * (endX - startX));
+                const currentY = startY + (progress * (endY - startY));
+                
+                ashfordTitle.style.transform = `translate(${currentX}%, ${currentY}%) scale(${currentScale})`;
+                
+                // When fully scrolled past the landing hero, stick it to upper-left
+                if (progress >= 1) {
+                    ashfordTitle.style.position = 'fixed';
+                    ashfordTitle.style.top = '20px';
+                    ashfordTitle.style.left = '30px';
+                    ashfordTitle.style.transform = `translate(0, 0) scale(${endScale})`;
+                    ashfordTitle.style.fontSize = '1.5rem';
+                }
             }
         });
 
